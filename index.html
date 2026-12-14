@@ -197,8 +197,23 @@
 
       <section id="cv" data-panel>
         <h1>Curriculum vitae</h1>
-        <p id="cv-placeholder" class="note">My CV will be available here soon.</p>
-        <p id="cv-download" hidden><a id="cv-link">Download my CV (PDF)</a></p>
+
+        <p id="cv-placeholder" class="note">
+          My CV will be available here soon.
+        </p>
+
+        <p id="cv-download" hidden>
+          <a id="cv-link" target="_blank" rel="noopener">
+            Open CV in a new tab
+          </a>
+        </p>
+
+        <iframe
+          id="cv-viewer"
+          title="Mitchell Boice's curriculum vitae"
+          style="display: block; width: 100%; height: 85vh; border: 1px solid #e7eaed;"
+          hidden>
+        </iframe>
       </section>
     </main>
   </div>
@@ -212,8 +227,8 @@
     const profile = {
       email: "",     // Example: your actual Notre Dame email address
       scholar: "",   // Paste the full URL of your Google Scholar profile
-      photo: "DSC_0403.jpg",     // Example: "photo.jpg"
-      cv: ""         // Example: "cv.pdf"
+      photo: "DSC_0403.jpg",   
+      cv: "mwboice_CV.pdf"       
     };
 
     if (profile.email) {
@@ -233,9 +248,13 @@
       photo.src = profile.photo;
     }
     if (profile.cv) {
-      document.getElementById("cv-link").href = profile.cv;
-      document.getElementById("cv-placeholder").hidden = true;
-      document.getElementById("cv-download").hidden = false;
+        document.getElementById("cv-link").href = profile.cv;
+        document.getElementById("cv-placeholder").hidden = true;
+        document.getElementById("cv-download").hidden = false;
+
+        const viewer = document.getElementById("cv-viewer");
+        viewer.src = profile.cv;
+        viewer.hidden = false;
     }
 
     // Navigation: each section behaves like a page, all in this one file.
